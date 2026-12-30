@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Realty — Агентство элитной недвижимости</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифтов Google Fonts: Manrope и Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Подключение иконок Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        slateDark: '#121824',
+                        slateCard: '#1A2232',
+                        goldAccent: '#C59B5F',
+                        goldHover: '#B08548',
+                        terracotta: '#C86D51',
+                        softBg: '#F8F9FA',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(18, 24, 36, 0.08)',
+                        'card': '0 4px 20px rgba(18, 24, 36, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-softBg text-slateDark font-sans antialiased selection:bg-goldAccent selection:text-white">
+
+    <!-- ==================== 1. ШАПКА САЙТА (HEADER) ==================== -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Логотип -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-slateDark flex items-center justify-center text-goldAccent transition-transform duration-300 group-hover:scale-105">
+                        <i data-lucide="building-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold tracking-tight text-slateDark block leading-none">LUMINA</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gray-500 font-semibold">Realty Group</span>
+                    </div>
+                </a>
+
+                <!-- Навигация (Десктоп) -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#catalog" class="text-sm font-medium text-gray-700 hover:text-goldAccent transition-colors">Каталог</a>
+                    <a href="#services" class="text-sm font-medium text-gray-700 hover:text-goldAccent transition-colors">Услуги</a>
+                    <a href="#calculator" class="text-sm font-medium text-gray-700 hover:text-goldAccent transition-colors">Ипотека</a>
+                    <a href="#about" class="text-sm font-medium text-gray-700 hover:text-goldAccent transition-colors">О компании</a>
+                    <a href="#contacts" class="text-sm font-medium text-gray-700 hover:text-goldAccent transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Правая часть: Телефон, Избранное, Кнопка -->
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <a href="tel:+74951234567" class="hidden xl:flex items-center gap-2 text-sm font-semibold text-slateDark hover:text-goldAccent transition-colors">
+                        <i data-lucide="phone" class="w-4 h-4 text-goldAccent"></i>
+                        +7 (495) 123-45-67
+                    </a>
+
+                    <!-- Кнопка Избранное -->
+                    <button onclick="openFavoritesModal()" class="relative p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-slateDark transition-colors" aria-label="Избранное" title="Избранные объекты">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                        <span id="fav-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-terracotta text-white text-xs font-bold flex items-center justify-center shadow-sm transition-transform scale-0">0</span>
+                    </button>
+
+                    <!-- Кнопка Оставить заявку -->
+                    <button onclick="openCallbackModal('Консультация со специалистом')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slateDark hover:bg-slateCard text-white text-sm font-medium transition-all shadow-sm hover:shadow">
+                        <span>Оставить заявку</span>
+                    </button>
+
+                    <!-- Кнопка мобильного меню -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-gray-100 text-slateDark hover:bg-gray-200 transition-colors" aria-label="Меню">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное выпадающее меню -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#catalog" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50">Каталог объектов</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50">Услуги агентства</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50">Ипотечный калькулятор</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50">О компании и отзывы</a>
+            <a href="#contacts" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50">Контакты</a>
+            <div class="pt-3 border-t border-gray-100 flex flex-col gap-3">
+                <a href="tel:+74951234567" class="flex items-center gap-2 px-3 text-base font-semibold text-slateDark">
+                    <i data-lucide="phone" class="w-4 h-4 text-goldAccent"></i>
+                    +7 (495) 123-45-67
+                </a>
+                <button onclick="toggleMobileMenu(); openCallbackModal('Консультация со специалистом')" class="w-full py-3 rounded-xl bg-goldAccent text-white font-semibold text-center">
+                    Оставить заявку
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. ГЛАВНЫЙ ЭКРАН (HERO SECTION) ==================== -->
+    <section class="relative pt-20 min-h-[88vh] flex items-center justify-center overflow-hidden">
+        <!-- Фоновое изображение с градиентом -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85" 
+                 onerror="this.src='https://placehold.co/1920x1080/121824/C59B5F?text=Lumina+Realty+Architecture'"
+                 alt="Современная архитектура" 
+                 class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000">
+            <div class="absolute inset-0 bg-gradient-to-r from-slateDark/90 via-slateDark/70 to-slateDark/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-goldAccent text-xs font-semibold uppercase tracking-wider mb-6">
+                    <span class="w-2 h-2 rounded-full bg-goldAccent animate-pulse"></span>
+                    Коллекция лучших объектов 2026
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.15] mb-6">
+                    Искусство жить в пространстве <span class="text-goldAccent italic font-normal">вашей мечты</span>
+                </h1>
+                <p class="text-base sm:text-lg text-gray-200 font-light max-w-2xl mb-10 leading-relaxed">
+                    Подбираем элитные квартиры, загородные резиденции и видовые апартаменты с безупречной юридической чистотой и индивидуальным сервисом.
+                </p>
+            </div>
+
+            <!-- Интерактивная панель быстрого поиска -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-2xl max-w-5xl border border-gray-100">
+                <form id="hero-search-form" onsubmit="handleHeroSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                    <!-- Тип недвижимости -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Тип объекта</label>
+                        <div class="relative">
+                            <select id="hero-type" class="w-full appearance-none bg-softBg border border-gray-200 text-slateDark text-sm font-medium rounded-xl px-4 py-3.5 pr-10 focus:outline-none focus:border-goldAccent transition-colors cursor-pointer">
+                                <option value="all">Все типы</option>
+                                <option value="apartment">Квартира</option>
+                                <option value="house">Загородный дом</option>
+                                <option value="penthouse">Апартаменты / Пентхаус</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <!-- Район / Локация -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Район или направление</label>
+                        <div class="relative">
+                            <select id="hero-location" class="w-full appearance-none bg-softBg border border-gray-200 text-slateDark text-sm font-medium rounded-xl px-4 py-3.5 pr-10 focus:outline-none focus:border-goldAccent transition-colors cursor-pointer">
+                                <option value="all">Любой район</option>
+                                <option value="Центральный">Центральный (ЦАО)</option>
+                                <option value="Хамовники">Хамовники</option>
+                                <option value="Пресненский">Пресненский / Сити</option>
+                                <option value="Рублево-Успенское">Рублево-Успенское ш.</option>
+                            </select>
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <!-- Бюджет до -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Бюджет до, млн ₽</label>
+                        <div class="relative">
+                            <select id="hero-price" class="w-full appearance-none bg-softBg border border-gray-200 text-slateDark text-sm font-medium rounded-xl px-4 py-3.5 pr-10 focus:outline-none focus:border-goldAccent transition-colors cursor-pointer">
+                                <option value="all">Без ограничений</option>
+                                <option value="45">До 45 млн ₽</option>
+                                <option value="80">До 80 млн ₽</option>
+                                <option value="150">До 150 млн ₽</option>
+                            </select>
+                            <i data-lucide="wallet" class="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <!-- Кнопка Найти -->
+                    <div>
+                        <button type="submit" class="w-full bg-goldAccent hover:bg-goldHover text-white font-semibold text-sm py-3.5 px-6 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-md hover:shadow-lg cursor-pointer">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            <span>Найти объекты</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. КАТАЛОГ ОБЪЕКТОВ НЕДВИЖИМОСТИ ==================== -->
+    <section id="catalog" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Заголовок секции -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAccent block mb-2">Эксклюзивная база</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slateDark">Каталог недвижимости</h2>
+            </div>
+            <p class="text-gray-500 text-sm sm:text-base max-w-md">
+                Тщательно отобранные резиденции, видовые квартиры и загородные дома с проверенной историей.
+            </p>
+        </div>
+
+        <!-- Панель фильтров и сортировки -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-gray-100 mb-10 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
+            <!-- Фильтр по типу (Табы) -->
+            <div class="flex flex-wrap gap-2" id="type-filters">
+                <button onclick="setFilterType('all')" data-type="all" class="filter-type-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slateDark text-white">Все объекты</button>
+                <button onclick="setFilterType('apartment')" data-type="apartment" class="filter-type-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-softBg text-gray-600 hover:bg-gray-200">Квартиры</button>
+                <button onclick="setFilterType('house')" data-type="house" class="filter-type-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-softBg text-gray-600 hover:bg-gray-200">Дома</button>
+                <button onclick="setFilterType('penthouse')" data-type="penthouse" class="filter-type-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-softBg text-gray-600 hover:bg-gray-200">Апартаменты</button>
+            </div>
+
+            <!-- Правая группа: Комнаты, Поиск, Сортировка -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
+                <!-- Фильтр по комнатам -->
+                <select id="filter-rooms" onchange="applyFilters()" class="bg-softBg border border-gray-200 rounded-xl px-3.5 py-2 text-sm font-medium text-slateDark focus:outline-none focus:border-goldAccent cursor-pointer">
+                    <option value="all">Комнат: Любое</option>
+                    <option value="2">2 комнаты</option>
+                    <option value="3">3 комнаты</option>
+                    <option value="4">4+ комнаты</option>
+                </select>
+
+                <!-- Сортировка по цене -->
+                <select id="filter-sort" onchange="applyFilters()" class="bg-softBg border border-gray-200 rounded-xl px-3.5 py-2 text-sm font-medium text-slateDark focus:outline-none focus:border-goldAccent cursor-pointer">
+                    <option value="default">По умолчанию</option>
+                    <option value="price-asc">Сначала дешевле</option>
+                    <option value="price-desc">Сначала дороже</option>
+                    <option value="area-desc">По площади (убыв.)</option>
+                </select>
+
+                <!-- Сброс фильтров -->
+                <button onclick="resetFilters()" id="reset-filters-btn" class="hidden p-2 rounded-xl text-gray-400 hover:text-terracotta hover:bg-red-50 transition-colors" title="Сбросить фильтры">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Индикатор найденных объектов -->
+        <div class="flex justify-between items-center mb-6 text-sm text-gray-500">
+            <span id="results-count">Найдено объектов: 8</span>
+            <span id="active-location-badge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-goldAccent/10 text-goldAccent font-medium text-xs">
+                Район: <strong id="active-location-text"></strong>
+                <button onclick="clearLocationFilter()" class="hover:text-slateDark ml-1">&times;</button>
+            </span>
+        </div>
+
+        <!-- Сетка карточек объектов -->
+        <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Карточки рендерятся динамически через JavaScript -->
+        </div>
+
+        <!-- Сообщение если ничего не найдено -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-card">
+            <div class="w-16 h-16 rounded-2xl bg-softBg text-gray-400 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-slateDark mb-2">Объекты не найдены</h3>
+            <p class="text-gray-500 text-sm mb-6 max-w-md mx-auto">Попробуйте изменить параметры фильтрации или сбросить настройки поиска, чтобы увидеть все доступные предложения.</p>
+            <button onclick="resetFilters()" class="px-6 py-3 rounded-xl bg-slateDark text-white text-sm font-semibold hover:bg-slateCard transition-colors">
+                Показать все объекты
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== 4. ИНТЕРАКТИВНЫЙ ИПОТЕЧНЫЙ КАЛЬКУЛЯТОР ==================== -->
+    <section id="calculator" class="py-20 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAccent block mb-2">Финансовый инструмент</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slateDark mb-4">Ипотечный калькулятор</h2>
+                <p class="text-gray-500 text-sm sm:text-base">
+                    Рассчитайте комфортный ежемесячный платеж и оцените условия ведущих банков-партнеров с преференциями для клиентов Lumina Realty.
+                </p>
+            </div>
+
+            <div class="bg-softBg rounded-3xl p-6 sm:p-10 border border-gray-200/70 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Левая колонка: Ползунки и поля ввода -->
+                <div class="lg:col-span-7 space-y-7">
+                    <!-- Стоимость недвижимости -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-semibold text-gray-700">Стоимость недвижимости</label>
+                            <div class="flex items-center bg-white border border-gray-200 rounded-xl px-3 py-1.5">
+                                <input type="number" id="calc-price-input" value="45000000" min="5000000" max="300000000" step="500000" oninput="syncCalcFromInput('price')" class="w-32 text-right font-bold text-slateDark text-sm focus:outline-none">
+                                <span class="text-gray-400 text-sm ml-1.5">₽</span>
+                            </div>
+                        </div>
+                        <input type="range" id="calc-price-range" min="5000000" max="300000000" step="500000" value="45000000" oninput="syncCalcFromRange('price')" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-goldAccent">
+                        <div class="flex justify-between text-xs text-gray-400 mt-1">
+                            <span>5 млн ₽</span>
+                            <span>300 млн ₽</span>
+                        </div>
+                    </div>
+
+                    <!-- Первоначальный взнос -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-semibold text-gray-700">Первоначальный взнос (<span id="calc-down-percent" class="text-goldAccent">30%</span>)</label>
+                            <div class="flex items-center bg-white border border-gray-200 rounded-xl px-3 py-1.5">
+                                <input type="number" id="calc-down-input" value="13500000" min="1000000" max="250000000" step="100000" oninput="syncCalcFromInput('down')" class="w-32 text-right font-bold text-slateDark text-sm focus:outline-none">
+                                <span class="text-gray-400 text-sm ml-1.5">₽</span>
+                            </div>
+                        </div>
+                        <input type="range" id="calc-down-range" min="1000000" max="250000000" step="100000" value="13500000" oninput="syncCalcFromRange('down')" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-goldAccent">
+                        <div class="flex justify-between text-xs text-gray-400 mt-1">
+                            <span>От 15% стоимости</span>
+                            <span>До 90% стоимости</span>
+                        </div>
+                    </div>
+
+                    <!-- Срок и Процентная ставка в 2 колонки -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Срок кредита -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-sm font-semibold text-gray-700">Срок кредита</label>
+                                <span class="font-bold text-slateDark text-sm bg-white border border-gray-200 rounded-xl px-3 py-1.5"><span id="calc-years-val">15</span> лет</span>
+                            </div>
+                            <input type="range" id="calc-years-range" min="1" max="30" step="1" value="15" oninput="calculateMortgage()" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-goldAccent">
+                            <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                <span>1 год</span>
+                                <span>30 лет</span>
+                            </div>
+                        </div>
+
+                        <!-- Процентная ставка -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-sm font-semibold text-gray-700">Ставка банка</label>
+                                <span class="font-bold text-slateDark text-sm bg-white border border-gray-200 rounded-xl px-3 py-1.5"><span id="calc-rate-val">11.5</span> %</span>
+                            </div>
+                            <input type="range" id="calc-rate-range" min="3" max="25" step="0.1" value="11.5" oninput="calculateMortgage()" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-goldAccent">
+                            <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                <span>3% (Семейная/IT)</span>
+                                <span>25%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Результаты и визуализация -->
+                <div class="lg:col-span-5 bg-slateDark text-white rounded-2xl p-6 sm:p-8 shadow-xl">
+                    <span class="text-xs uppercase tracking-widest text-gray-400 block mb-1">Ежемесячный платеж</span>
+                    <div id="res-monthly" class="font-serif text-3xl sm:text-4xl font-bold text-goldAccent mb-6">
+                        367 980 ₽
+                    </div>
+
+                    <!-- Визуальный прогресс-бар (Основной долг vs Переплата) -->
+                    <div class="mb-6">
+                        <div class="flex justify-between text-xs mb-2">
+                            <span class="flex items-center gap-1.5 text-gray-300">
+                                <span class="w-2.5 h-2.5 rounded-full bg-goldAccent"></span>
+                                Основной долг
+                            </span>
+                            <span class="flex items-center gap-1.5 text-gray-300">
+                                <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+                                Переплата по %
+                            </span>
+                        </div>
+                        <div class="w-full h-3 bg-slateCard rounded-full overflow-hidden flex">
+                            <div id="bar-principal" class="bg-goldAccent h-full transition-all duration-500" style="width: 48%;"></div>
+                            <div id="bar-interest" class="bg-terracotta h-full transition-all duration-500" style="width: 52%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Детализация цифр -->
+                    <div class="space-y-3 pt-4 border-t border-white/10 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Сумма кредита:</span>
+                            <span id="res-loan" class="font-semibold">31 500 000 ₽</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Начисленные проценты:</span>
+                            <span id="res-interest" class="font-semibold text-terracotta">34 736 400 ₽</span>
+                        </div>
+                        <div class="flex justify-between pt-2 border-t border-white/10">
+                            <span class="text-gray-300 font-medium">Общая сумма выплат:</span>
+                            <span id="res-total" class="font-bold text-white">66 236 400 ₽</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openCallbackModal('Одобрение ипотеки по расчету')" class="w-full mt-7 py-3.5 px-5 rounded-xl bg-goldAccent hover:bg-goldHover text-white font-semibold text-sm transition-all shadow-md cursor-pointer">
+                        Подать заявку на одобрение
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. УСЛУГИ И ПРЕИМУЩЕСТВА АГЕНТСТВА ==================== -->
+    <section id="services" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAccent block mb-2">Комплексный подход</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slateDark">Услуги и экспертиза</h2>
+            </div>
+            <p class="text-gray-500 text-sm sm:text-base max-w-md">
+                Берем на себя все этапы сделки: от закрытого подбора объектов до передачи ключей и управления активами.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Карточка 1 -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-100 shadow-card hover:shadow-soft transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-softBg text-slateDark group-hover:bg-slateDark group-hover:text-goldAccent flex items-center justify-center mb-6 transition-colors">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-slateDark mb-3">Подбор недвижимости</h3>
+                <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                    Доступ к закрытым продажам (off-market), эксклюзивным лотам девелоперов и объектам, которых нет в открытых базах.
+                </p>
+                <button onclick="openCallbackModal('Услуга: Подбор недвижимости')" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-goldAccent group-hover:translate-x-1 transition-transform">
+                    Заказать подбор <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-100 shadow-card hover:shadow-soft transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-softBg text-slateDark group-hover:bg-slateDark group-hover:text-goldAccent flex items-center justify-center mb-6 transition-colors">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-slateDark mb-3">Юридическое сопровождение</h3>
+                <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                    Глубокий due diligence объекта и собственников по 42 параметрам, безопасные расчеты и защита интересов в Росреестре.
+                </p>
+                <button onclick="openCallbackModal('Услуга: Юридическое сопровождение')" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-goldAccent group-hover:translate-x-1 transition-transform">
+                    Консультация юриста <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-100 shadow-card hover:shadow-soft transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-softBg text-slateDark group-hover:bg-slateDark group-hover:text-goldAccent flex items-center justify-center mb-6 transition-colors">
+                    <i data-lucide="percent" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-slateDark mb-3">Одобрение ипотеки</h3>
+                <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                    Снижение базовой ставки до 1.5% за счет партнерских программ с банками. Одобрение сложных кейсов за 24 часа.
+                </p>
+                <button onclick="openCallbackModal('Услуга: Одобрение ипотеки')" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-goldAccent group-hover:translate-x-1 transition-transform">
+                    Узнать условия <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <!-- Карточка 4 -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-100 shadow-card hover:shadow-soft transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-softBg text-slateDark group-hover:bg-slateDark group-hover:text-goldAccent flex items-center justify-center mb-6 transition-colors">
+                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-slateDark mb-3">Инвестиции и консалтинг</h3>
+                <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                    Формирование высокодоходного портфеля недвижимости на ранних стадиях строительства с доходностью до 28% годовых.
+                </p>
+                <button onclick="openCallbackModal('Услуга: Инвестиции в недвижимость')" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-goldAccent group-hover:translate-x-1 transition-transform">
+                    Инвест-стратегия <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. О КОМПАНИИ И ОТЗЫВЫ КЛИЕНТОВ ==================== -->
+    <section id="about" class="py-20 bg-slateDark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Верхняя часть: О компании и цифры -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pb-16 border-b border-white/10">
+                <div class="lg:col-span-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAccent block mb-3">О Lumina Realty</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-6 leading-tight">
+                        Стандарты безупречного сервиса на рынке элитной недвижимости
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6 font-light">
+                        С 2014 года мы помогаем частным клиентам, предпринимателям и инвесторам находить идеальные пространства для жизни и сохранения капитала. Наша репутация строится на конфиденциальности, глубокой аналитике рынка и внимании к мельчайшим деталям.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 pt-4">
+                        <div class="bg-slateCard/80 rounded-2xl p-4 sm:p-5 border border-white/5">
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-goldAccent mb-1">12 лет</div>
+                            <div class="text-xs text-gray-400">безупречной работы на рынке</div>
+                        </div>
+                        <div class="bg-slateCard/80 rounded-2xl p-4 sm:p-5 border border-white/5">
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-goldAccent mb-1">1 450+</div>
+                            <div class="text-xs text-gray-400">успешно закрытых сделок</div>
+                        </div>
+                        <div class="bg-slateCard/80 rounded-2xl p-4 sm:p-5 border border-white/5">
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-goldAccent mb-1">98%</div>
+                            <div class="text-xs text-gray-400">клиентов приходят по рекомендации</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" 
+                             onerror="this.src='https://placehold.co/800x550/1A2232/C59B5F?text=Lumina+Office'"
+                             alt="Интерьер резиденции" 
+                             class="w-full h-80 sm:h-96 object-cover">
+                        <div class="absolute bottom-4 left-4 right-4 bg-slateDark/90 backdrop-blur-md p-4 rounded-2xl border border-white/10 flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-semibold text-white">Персональный брокер 24/7</div>
+                                <div class="text-xs text-gray-400">Индивидуальные показы в удобное время</div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-goldAccent/20 text-goldAccent text-xs font-semibold">VIP Сервис</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Нижняя часть: Отзывы клиентов -->
+            <div class="pt-16">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAccent block mb-2">Доверие клиентов</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold">Истории успешных сделок</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Отзыв 1 -->
+                    <div class="bg-slateCard rounded-2xl p-6 border border-white/5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-goldAccent mb-4 gap-1">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">
+                                «Искали видовую квартиру в Хамовниках почти полгода. Брокер Lumina Realty предложил закрытый лот до старта официальных продаж. Сделку провели за 5 дней, юристы проверили каждый документ.»
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                            <div class="w-10 h-10 rounded-full bg-goldAccent/20 text-goldAccent flex items-center justify-center font-serif font-bold">АВ</div>
+                            <div>
+                                <div class="text-sm font-semibold text-white">Александр Воронцов</div>
+                                <div class="text-xs text-gray-400">Покупка квартиры, ЖК «Садовые Кварталы»</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Отзыв 2 -->
+                    <div class="bg-slateCard rounded-2xl p-6 border border-white/5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-goldAccent mb-4 gap-1">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">
+                                «Помогли не только подобрать загородный дом на Рублево-Успенском шоссе, но и согласовали ипотеку со сниженной ставкой. Очень деликатный и профессиональный подход без навязывания.»
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                            <div class="w-10 h-10 rounded-full bg-goldAccent/20 text-goldAccent flex items-center justify-center font-serif font-bold">ЕМ</div>
+                            <div>
+                                <div class="text-sm font-semibold text-white">Елена Морозова</div>
+                                <div class="text-xs text-gray-400">Покупка резиденции, Барвиха</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Отзыв 3 -->
+                    <div class="bg-slateCard rounded-2xl p-6 border border-white/5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-goldAccent mb-4 gap-1">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">
+                                «Инвестировал через агентство в два лота на этапе котлована в Пресненском районе. Через полтора года вышли из проектов с доходностью +31%. Планирую продолжать сотрудничество.»
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                            <div class="w-10 h-10 rounded-full bg-goldAccent/20 text-goldAccent flex items-center justify-center font-serif font-bold">ДК</div>
+                            <div>
+                                <div class="text-sm font-semibold text-white">Дмитрий Ковалев</div>
+                                <div class="text-xs text-gray-400">Инвестиционный портфель, Сити</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. ФОРМА ОБРАТНОЙ СВЯЗИ / ЗАЯВКИ НА КОНСУЛЬТАЦИЮ ==================== -->
+    <section id="contacts" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-soft border border-gray-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <!-- Левая часть: Контактная информация -->
+            <div class="lg:col-span-5 bg-softBg p-8 sm:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-gray-100">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAccent block mb-2">Свяжитесь с нами</span>
+                    <h2 class="font-serif text-3xl font-bold text-slateDark mb-4">Закажите персональную консультацию</h2>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-8">
+                        Оставьте свои контакты, и ведущий эксперт Lumina Realty свяжется с вами в течение 15 минут, чтобы обсудить ваши задачи и подготовить подборку объектов.
+                    </p>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-goldAccent shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-gray-400">Офис продаж</div>
+                                <div class="text-sm font-semibold text-slateDark mt-0.5">г. Москва, Пресненская наб., 12, Башня Федерация, 42 этаж</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-goldAccent shrink-0">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-gray-400">Телефон</div>
+                                <a href="tel:+74951234567" class="text-sm font-semibold text-slateDark hover:text-goldAccent transition-colors mt-0.5 block">+7 (495) 123-45-67</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-goldAccent shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-gray-400">Электронная почта</div>
+                                <a href="mailto:info@luminarealty.ru" class="text-sm font-semibold text-slateDark hover:text-goldAccent transition-colors mt-0.5 block">info@luminarealty.ru</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-8 mt-8 border-t border-gray-200/70">
+                    <div class="text-xs text-gray-400">График работы: Ежедневно с 09:00 до 21:00</div>
+                </div>
+            </div>
+
+            <!-- Правая часть: Форма с валидацией -->
+            <div class="lg:col-span-7 p-8 sm:p-12">
+                <form id="main-contact-form" onsubmit="handleContactSubmit(event)" novalidate class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Имя -->
+                        <div>
+                            <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Ваше имя *</label>
+                            <input type="text" id="contact-name" required placeholder="Например, Михаил" class="w-full bg-softBg border border-gray-200 rounded-xl px-4 py-3.5 text-sm text-slateDark focus:outline-none focus:border-goldAccent transition-colors">
+                            <p id="err-name" class="hidden text-xs text-terracotta mt-1">Пожалуйста, введите ваше имя</p>
+                        </div>
+
+                        <!-- Телефон -->
+                        <div>
+                            <label for="contact-phone" class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Телефон *</label>
+                            <input type="tel" id="contact-phone" required placeholder="+7 (999) 000-00-00" class="w-full bg-softBg border border-gray-200 rounded-xl px-4 py-3.5 text-sm text-slateDark focus:outline-none focus:border-goldAccent transition-colors">
+                            <p id="err-phone" class="hidden text-xs text-terracotta mt-1">Введите корректный номер телефона (минимум 10 цифр)</p>
+                        </div>
+                    </div>
+
+                    <!-- Цель обращения -->
+                    <div>
+                        <label for="contact-goal" class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Интересующий вопрос</label>
+                        <select id="contact-goal" class="w-full bg-softBg border border-gray-200 rounded-xl px-4 py-3.5 text-sm text-slateDark focus:outline-none focus:border-goldAccent transition-colors">
+                            <option value="Покупка недвижимости">Покупка квартиры или дома</option>
+                            <option value="Продажа объекта">Оценка и продажа моего объекта</option>
+                            <option value="Ипотека">Одобрение ипотеки</option>
+                            <option value="Инвестиции">Инвестиции в недвижимость</option>
+                        </select>
+                    </div>
+
+                    <!-- Комментарий -->
+                    <div>
+                        <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Пожелания к объекту (необязательно)</label>
+                        <textarea id="contact-message" rows="3" placeholder="Укажите желаемый район, количество комнат или бюджет..." class="w-full bg-softBg border border-gray-200 rounded-xl px-4 py-3 text-sm text-slateDark focus:outline-none focus:border-goldAccent transition-colors resize-none"></textarea>
+                    </div>
+
+                    <!-- Согласие -->
+                    <div class="flex items-start gap-2.5">
+                        <input type="checkbox" id="contact-agree" checked required class="mt-1 rounded text-goldAccent focus:ring-goldAccent cursor-pointer">
+                        <label for="contact-agree" class="text-xs text-gray-500 leading-relaxed cursor-pointer">
+                            Я согласен на обработку персональных данных и принимаю условия политики конфиденциальности Lumina Realty.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-goldAccent hover:bg-goldHover text-white font-semibold text-sm transition-all shadow-md hover:shadow-lg cursor-pointer">
+                        Отправить заявку
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. ПОДВАЛ САЙТА (FOOTER) ==================== -->
+    <footer class="bg-slateDark text-gray-400 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Колонка 1: Логотип и описание -->
+                <div>
+                    <a href="#" class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-slateCard flex items-center justify-center text-goldAccent border border-white/10">
+                            <i data-lucide="building-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif text-lg font-bold tracking-tight text-white block leading-none">LUMINA</span>
+                            <span class="text-[9px] uppercase tracking-[0.25em] text-gray-400 font-semibold">Realty Group</span>
+                        </div>
+                    </a>
+                    <p class="text-xs leading-relaxed text-gray-400 mb-6">
+                        Агентство элитной городской и загородной недвижимости. Индивидуальный подбор, юридическая защита и инвестиционный консалтинг.
+                    </p>
+                    <!-- Соцсети -->
+                    <div class="flex items-center gap-3">
+                        <a href="#contacts" aria-label="Telegram" class="w-9 h-9 rounded-xl bg-slateCard hover:bg-goldAccent text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contacts" aria-label="WhatsApp" class="w-9 h-9 rounded-xl bg-slateCard hover:bg-goldAccent text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contacts" aria-label="YouTube" class="w-9 h-9 rounded-xl bg-slateCard hover:bg-goldAccent text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Колонка 2: Навигация -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">Навигация</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#catalog" class="hover:text-goldAccent transition-colors">Каталог объектов</a></li>
+                        <li><a href="#services" class="hover:text-goldAccent transition-colors">Услуги агентства</a></li>
+                        <li><a href="#calculator" class="hover:text-goldAccent transition-colors">Ипотечный калькулятор</a></li>
+                        <li><a href="#about" class="hover:text-goldAccent transition-colors">О компании и отзывы</a></li>
+                        <li><a href="#contacts" class="hover:text-goldAccent transition-colors">Контакты</a></li>
+                    </ul>
+                </div>
+
+                <!-- Колонка 3: Категории -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">Недвижимость</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#catalog" onclick="setFilterType('apartment')" class="hover:text-goldAccent transition-colors">Элитные квартиры в ЦАО</a></li>
+                        <li><a href="#catalog" onclick="setFilterType('penthouse')" class="hover:text-goldAccent transition-colors">Видовые пентхаусы</a></li>
+                        <li><a href="#catalog" onclick="setFilterType('house')" class="hover:text-goldAccent transition-colors">Загородные резиденции</a></li>
+                        <li><a href="#catalog" onclick="setFilterType('all')" class="hover:text-goldAccent transition-colors">Новостройки бизнес-класса</a></li>
+                    </ul>
+                </div>
+
+                <!-- Колонка 4: Контакты -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">Центральный офис</h4>
+                    <ul class="space-y-3 text-xs">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-goldAccent shrink-0 mt-0.5"></i>
+                            <span>Москва, Пресненская наб., 12, Башня Федерация, 42 этаж</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-goldAccent shrink-0"></i>
+                            <a href="tel:+74951234567" class="text-white font-semibold hover:text-goldAccent transition-colors">+7 (495) 123-45-67</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-goldAccent shrink-0"></i>
+                            <span>Пн–Вс: 09:00 — 21:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Lumina Realty Group. Все права защищены.</p>
+                <p>Информация на сайте носит ознакомительный характер и не является публичной офертой.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== МОДАЛЬНЫЕ ОКНА ==================== -->
+
+    <!-- 1. Модальное окно детального просмотра объекта -->
+    <div id="property-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slateDark/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative my-8 animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeModal('property-modal')" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slateDark flex items-center justify-center shadow-md transition-transform hover:scale-105 cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <div id="property-modal-content">
+                <!-- Контент подставляется через JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Модальное окно «Избранное» -->
+    <div id="favorites-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slateDark/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-100 mb-6">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="heart" class="w-5 h-5 text-terracotta fill-current"></i>
+                    <h3 class="font-serif text-2xl font-bold text-slateDark">Избранные объекты</h3>
+                </div>
+                <button onclick="closeModal('favorites-modal')" class="w-9 h-9 rounded-xl bg-softBg hover:bg-gray-200 text-slateDark flex items-center justify-center transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="favorites-list" class="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+                <!-- Список избранного рендерится через JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Модальное окно «Оставить заявку» (Обратный звонок) -->
+    <div id="callback-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slateDark/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal('callback-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-softBg hover:bg-gray-200 text-slateDark flex items-center justify-center transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <span class="text-xs font-bold uppercase tracking-widest text-goldAccent block mb-1">Lumina Realty</span>
+            <h3 id="callback-modal-title" class="font-serif text-2xl font-bold text-slateDark mb-2">Оставить заявку</h3>
+            <p class="text-gray-500 text-sm mb-6">Оставьте ваш номер телефона, и персональный брокер перезвонит вам в течение 10 минут.</p>
+
+            <form onsubmit="handleModalCallbackSubmit(event)" class="space-y-4">
+                <input type="hidden" id="modal-subject" value="Общая заявка">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">Ваше имя *</label>
+                    <input type="text" id="modal-name" required placeholder="Введите имя" class="w-full bg-softBg border border-gray-200 rounded-xl px-4 py-3 text-sm text-slateDark focus:outline-none focus:border-goldAccent">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">Телефон *</label>
+                    <input type="tel" id="modal-phone" required placeholder="+7 (___) ___-__-__" class="w-full bg-softBg border border-gray-200 rounded-xl px-4 py-3 text-sm text-slateDark focus:outline-none focus:border-goldAccent">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-goldAccent hover:bg-goldHover text-white font-semibold text-sm transition-all shadow-md cursor-pointer mt-2">
+                    Жду звонка
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Всплывающее уведомление (Toast) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slateDark text-white px-5 py-4 rounded-2xl shadow-2xl border border-white/10 flex items-center gap-3 max-w-sm">
+            <div id="toast-icon" class="w-8 h-8 rounded-xl bg-goldAccent/20 text-goldAccent flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <div id="toast-title" class="text-sm font-semibold">Успешно!</div>
+                <div id="toast-msg" class="text-xs text-gray-300">Ваша заявка принята в работу.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ЛОГИКА ==================== -->
+    <script>
+        // База данных объектов недвижимости
+        const propertiesData = [
+            {
+                id: 1,
+                title: "Видовая квартира в ЖК «Садовые Кварталы»",
+                type: "apartment",
+                typeLabel: "Квартира",
+                price: 78500000,
+                area: 142,
+                rooms: 3,
+                floor: "12 / 16 этаж",
+                location: "Хамовники",
+                address: "ул. Ефремова, 10",
+                badge: "Хит продаж",
+                badgeColor: "bg-terracotta",
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80",
+                description: "Просторная трехкомнатная резиденция с дизайнерской отделкой из натурального мрамора и дуба. Панорамное остекление в пол открывает захватывающий вид на внутренний пруд и парк комплекса. В стоимость включены 2 машиноместа в подземном паркинге.",
+                features: ["Дизайнерский ремонт", "Высота потолков 3.4 м", "Система «Умный дом»", "Охраняемая территория"]
+            },
+            {
+                id: 2,
+                title: "Двухуровневый пентхаус с террасой",
+                type: "penthouse",
+                typeLabel: "Апартаменты",
+                price: 145000000,
+                area: 230,
+                rooms: 4,
+                floor: "48 / 48 этаж",
+                location: "Пресненский",
+                address: "Пресненская наб., 8с1",
+                badge: "Новинка",
+                badgeColor: "bg-goldAccent",
+                image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=80",
+                description: "Уникальный видовой пентхаус на верхнем уровне небоскреба с собственной открытой террасой 45 м² и дровяным камином. Панорама 270 градусов на Москву-реку и центр столицы. Личный лифт с доступом по биометрии.",
+                features: ["Собственная терраса 45 м²", "Дровяной камин", "Личный лифт", "Консьерж-сервис 24/7"]
+            },
+            {
+                id: 3,
+                title: "Загородная резиденция в стиле Райта",
+                type: "house",
+                typeLabel: "Дом",
+                price: 132000000,
+                area: 420,
+                rooms: 4,
+                floor: "2 этажа • 18 сот.",
+                location: "Рублево-Успенское",
+                address: "КП «Барвиха Club»",
+                badge: "Эксклюзив",
+                badgeColor: "bg-slateDark",
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80",
+                description: "Современный особняк на лесном участке 18 соток с ландшафтным дизайном, вековыми соснами и SPA-зоной с бассейном. Полностью меблирован итальянскими брендами Minotti и Poliform.",
+                features: ["Участок 18 соток", "Крытый бассейн и сауна", "Гараж на 3 авто", "Домик для персонала"]
+            },
+            {
+                id: 4,
+                title: "Апартаменты на Патриарших прудах",
+                type: "apartment",
+                typeLabel: "Квартира",
+                price: 64900000,
+                area: 108,
+                rooms: 2,
+                floor: "5 / 7 этаж",
+                location: "Центральный",
+                address: "Малый Козихинский пер., 7",
+                badge: "Новинка",
+                badgeColor: "bg-goldAccent",
+                image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80",
+                description: "Камерный клубный дом всего на 14 квартир в тихом переулке Патриарших прудов. Классическая неоклассика в отделке, мастер-спальня с гардеробной и ванной с окном.",
+                features: ["Клубный дом", "Окна в тихий двор", "Французские балконы", "Подземный паркинг"]
+            },
+            {
+                id: 5,
+                title: "Резиденция с панорамным остеклением",
+                type: "house",
+                typeLabel: "Дом",
+                price: 94000000,
+                area: 310,
+                rooms: 4,
+                floor: "2 этажа • 12 сот.",
+                location: "Рублево-Успенское",
+                address: "КП «Раздоры-2»",
+                badge: "",
+                badgeColor: "",
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80",
+                description: "Светлый минималистичный коттедж с вторым светом в гостиной (потолки 7 метров) и выходом на крытую патио-зону с летней кухней. Рядом прогулочная набережная и парк.",
+                features: ["Второй свет 7 м", "Летняя кухня-патио", "Приточная вентиляция", "5 мин до Москвы"]
+            },
+            {
+                id: 6,
+                title: "Квартира в ЖК «Остоженка Парк Палас»",
+                type: "apartment",
+                typeLabel: "Квартира",
+                price: 115000000,
+                area: 185,
+                rooms: 3,
+                floor: "4 / 6 этаж",
+                location: "Центральный",
+                address: "Хилков пер., 1",
+                badge: "Хит продаж",
+                badgeColor: "bg-terracotta",
+                image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
+                description: "Статусная квартира на «Золотой миле» с видом на Зачатьевский монастырь. Инфраструктура комплекса включает собственный фитнес-клуб с 25-метровым бассейном только для резидентов.",
+                features: ["Золотая миля", "Бассейн в доме", "3 санузла", "Постирочная комната"]
+            },
+            {
+                id: 7,
+                title: "Стильные апартаменты в Neva Towers",
+                type: "penthouse",
+                typeLabel: "Апартаменты",
+                price: 42500000,
+                area: 84,
+                rooms: 2,
+                floor: "36 / 79 этаж",
+                location: "Пресненский",
+                address: "1-й Красногвардейский пр., 22",
+                badge: "",
+                badgeColor: "",
+                image: "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1000&q=80",
+                description: "Готовые к проживанию апартаменты с панорамными окнами на парк Красная Пресня. Резидентам доступен частный парк на крыше стилобата и панорамный бассейн под открытым небом.",
+                features: ["Готовая отделка", "Частный парк на крыше", "Фитнес и SPA", "Высокая ликвидность"]
+            },
+            {
+                id: 8,
+                title: "Семейная квартира у Новодевичьего парка",
+                type: "apartment",
+                typeLabel: "Квартира",
+                price: 56000000,
+                area: 124,
+                rooms: 3,
+                floor: "8 / 12 этаж",
+                location: "Хамовники",
+                address: "ул. Усачева, 11",
+                badge: "Новинка",
+                badgeColor: "bg-goldAccent",
+                image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80",
+                description: "Уютная семейная квартира с функциональной планировкой: просторная кухня-гостиная, мастер-спальня и две детские комнаты. Закрытый двор без машин с авторским благоустройством.",
+                features: ["Двор без машин", "Рядом парк и пруды", "Гардеробная 10 м²", "Лучшие школы рядом"]
+            }
+        ];
+
+        // Состояние фильтров и избранного
+        let currentFilters = {
+            type: 'all',
+            rooms: 'all',
+            location: 'all',
+            maxPrice: Infinity,
+            sort: 'default'
+        };
+
+        let favorites = JSON.parse(localStorage.getItem('lumina_favorites')) || [];
+
+        // Форматирование цены в рублях
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderProperties();
+            updateFavoritesBadge();
+            calculateMortgage();
+        });
+
+        // ==================== ЛОГИКА КАТАЛОГА И ФИЛЬТРАЦИИ ====================
+        function setFilterType(type) {
+            currentFilters.type = type;
+            
+            // Обновление стилей кнопок
+            document.querySelectorAll('.filter-type-btn').forEach(btn => {
+                if (btn.dataset.type === type) {
+                    btn.className = 'filter-type-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slateDark text-white';
+                } else {
+                    btn.className = 'filter-type-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-softBg text-gray-600 hover:bg-gray-200';
+                }
+            });
+
+            applyFilters();
+        }
+
+        function handleHeroSearch(e) {
+            e.preventDefault();
+            const type = document.getElementById('hero-type').value;
+            const location = document.getElementById('hero-location').value;
+            const priceVal = document.getElementById('hero-price').value;
+
+            currentFilters.location = location;
+            currentFilters.maxPrice = priceVal === 'all' ? Infinity : Number(priceVal) * 1000000;
+
+            setFilterType(type);
+
+            // Плавный скролл к каталогу
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearLocationFilter() {
+            currentFilters.location = 'all';
+            document.getElementById('hero-location').value = 'all';
+            applyFilters();
+        }
+
+        function resetFilters() {
+            currentFilters = {
+                type: 'all',
+                rooms: 'all',
+                location: 'all',
+                maxPrice: Infinity,
+                sort: 'default'
+            };
+            document.getElementById('filter-rooms').value = 'all';
+            document.getElementById('filter-sort').value = 'default';
+            document.getElementById('hero-type').value = 'all';
+            document.getElementById('hero-location').value = 'all';
+            document.getElementById('hero-price').value = 'all';
+            setFilterType('all');
+        }
+
+        function applyFilters() {
+            currentFilters.rooms = document.getElementById('filter-rooms').value;
+            currentFilters.sort = document.getElementById('filter-sort').value;
+
+            // Показ/скрытие бейджа района и кнопки сброса
+            const locBadge = document.getElementById('active-location-badge');
+            if (currentFilters.location !== 'all') {
+                locBadge.classList.remove('hidden');
+                document.getElementById('active-location-text').textContent = currentFilters.location;
+            } else {
+                locBadge.classList.add('hidden');
+            }
+
+            const hasActiveFilters = currentFilters.type !== 'all' || currentFilters.rooms !== 'all' || currentFilters.location !== 'all' || currentFilters.maxPrice !== Infinity || currentFilters.sort !== 'default';
+            document.getElementById('reset-filters-btn').classList.toggle('hidden', !hasActiveFilters);
+
+            renderProperties();
+        }
+
+        function renderProperties() {
+            let filtered = propertiesData.filter(item => {
+                const matchType = currentFilters.type === 'all' || item.type === currentFilters.type;
+                const matchLocation = currentFilters.location === 'all' || item.location === currentFilters.location;
+                const matchPrice = item.price <= currentFilters.maxPrice;
+                
+                let matchRooms = true;
+                if (currentFilters.rooms !== 'all') {
+                    const r = Number(currentFilters.rooms);
+                    matchRooms = r === 4 ? item.rooms >= 4 : item.rooms === r;
+                }
+
+                return matchType && matchLocation && matchPrice && matchRooms;
+            });
+
+            // Сортировка
+            if (currentFilters.sort === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentFilters.sort === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (currentFilters.sort === 'area-desc') {
+                filtered.sort((a, b) => b.area - a.area);
+            }
+
+            const grid = document.getElementById('properties-grid');
+            const emptyState = document.getElementById('empty-state');
+            document.getElementById('results-count').textContent = `Найдено объектов: ${filtered.length}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const isFav = favorites.includes(item.id);
+                return `
+                <article class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-card hover:shadow-soft transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <!-- Изображение и бейджи -->
+                        <div class="relative h-64 overflow-hidden cursor-pointer" onclick="openPropertyModal(${item.id})">
+                            <img src="${item.image}" 
+                                 onerror="this.src='https://placehold.co/800x600/121824/C59B5F?text=Lumina+Realty'"
+                                 alt="${item.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slateDark/60 via-transparent to-transparent opacity-60"></div>
+                            
+                            <!-- Бейдж (Хит / Новинка) -->
+                            ${item.badge ? `
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full ${item.badgeColor} text-white text-xs font-semibold tracking-wide shadow-sm">
+                                    ${item.badge}
+                                </span>
+                            ` : ''}
+
+                            <!-- Кнопка Избранное -->
+                            <button onclick="event.stopPropagation(); toggleFavorite(${item.id})" 
+                                    class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white flex items-center justify-center shadow-sm transition-transform hover:scale-110 cursor-pointer"
+                                    aria-label="Добавить в избранное">
+                                <i data-lucide="heart" class="w-5 h-5 ${isFav ? 'text-terracotta fill-current' : 'text-slateDark'}"></i>
+                            </button>
+
+                            <!-- Тип и район поверх фото снизу -->
+                            <div class="absolute bottom-3 left-4 right-4 flex justify-between items-center text-white text-xs font-medium">
+                                <span class="bg-slateDark/70 backdrop-blur-md px-2.5 py-1 rounded-lg">${item.typeLabel}</span>
+                                <span class="flex items-center gap-1 bg-slateDark/70 backdrop-blur-md px-2.5 py-1 rounded-lg">
+                                    <i data-lucide="map-pin" class="w-3 h-3 text-goldAccent"></i> ${item.location}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Контент карточки -->
+                        <div class="p-6">
+                            <div class="font-serif text-2xl font-bold text-slateDark mb-1.5">
+                                ${formatPrice(item.price)}
+                            </div>
+                            <h3 onclick="openPropertyModal(${item.id})" class="font-semibold text-base text-gray-800 hover:text-goldAccent transition-colors cursor-pointer line-clamp-1 mb-1">
+                                ${item.title}
+                            </h3>
+                            <p class="text-xs text-gray-400 mb-5">${item.address}</p>
+
+                            <!-- Характеристики -->
+                            <div class="grid grid-cols-3 gap-2 pt-4 border-t border-gray-100 text-xs text-gray-600">
+                                <div class="flex items-center gap-1.5">
+                                    <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-goldAccent"></i>
+                                    <span class="font-semibold">${item.area} м²</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <i data-lucide="door-open" class="w-3.5 h-3.5 text-goldAccent"></i>
+                                    <span class="font-semibold">${item.rooms} комн.</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <i data-lucide="layers" class="w-3.5 h-3.5 text-goldAccent"></i>
+                                    <span class="font-semibold truncate">${item.floor}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кнопка Подробнее -->
+                    <div class="px-6 pb-6">
+                        <button onclick="openPropertyModal(${item.id})" class="w-full py-3 rounded-xl bg-softBg hover:bg-slateDark text-slateDark hover:text-white font-semibold text-sm transition-colors cursor-pointer">
+                            Подробнее об объекте
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==================== ЛОГИКА ИЗБРАННОГО ====================
+        function toggleFavorite(id) {
+            const index = favorites.indexOf(id);
+            if (index === -1) {
+                favorites.push(id);
+                showToast('Добавлено в избранное', 'Объект сохранен в вашей подборке.');
+            } else {
+                favorites.splice(index, 1);
+                showToast('Удалено из избранного', 'Объект убран из подборки.');
+            }
+            localStorage.setItem('lumina_favorites', JSON.stringify(favorites));
+            updateFavoritesBadge();
+            renderProperties();
+            
+            // Если модальное окно избранного открыто — обновить его
+            if (!document.getElementById('favorites-modal').classList.contains('hidden')) {
+                renderFavoritesList();
+            }
+        }
+
+        function updateFavoritesBadge() {
+            const badge = document.getElementById('fav-badge');
+            badge.textContent = favorites.length;
+            if (favorites.length > 0) {
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.remove('scale-100');
+                badge.classList.add('scale-0');
+            }
+        }
+
+        function openFavoritesModal() {
+            renderFavoritesList();
+            const modal = document.getElementById('favorites-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderFavoritesList() {
+            const container = document.getElementById('favorites-list');
+            const favItems = propertiesData.filter(p => favorites.includes(p.id));
+
+            if (favItems.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10">
+                        <div class="w-14 h-14 rounded-2xl bg-softBg text-gray-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="heart-off" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-4">В вашем списке избранного пока нет объектов.</p>
+                        <button onclick="closeModal('favorites-modal')" class="px-5 py-2.5 rounded-xl bg-slateDark text-white text-xs font-semibold">Перейти в каталог</button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = favItems.map(item => `
+                <div class="flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-2xl bg-softBg border border-gray-100">
+                    <img src="${item.image}" alt="${item.title}" class="w-full sm:w-24 h-24 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0 text-center sm:text-left">
+                        <div class="font-serif font-bold text-lg text-slateDark">${formatPrice(item.price)}</div>
+                        <div class="font-semibold text-sm text-gray-800 truncate">${item.title}</div>
+                        <div class="text-xs text-gray-500 mt-0.5">${item.area} м² • ${item.rooms} комн. • ${item.location}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="closeModal('favorites-modal'); openPropertyModal(${item.id})" class="px-3.5 py-2 rounded-xl bg-slateDark text-white text-xs font-semibold hover:bg-slateCard transition-colors cursor-pointer">
+                            Открыть
+                        </button>
+                        <button onclick="toggleFavorite(${item.id})" class="p-2 rounded-xl bg-white text-gray-400 hover:text-terracotta transition-colors cursor-pointer" title="Удалить">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // ==================== ДЕТАЛЬНОЕ МОДАЛЬНОЕ ОКНО ОБЪЕКТА ====================
+        function openPropertyModal(id) {
+            const item = propertiesData.find(p => p.id === id);
+            if (!item) return;
+
+            const isFav = favorites.includes(item.id);
+            const content = document.getElementById('property-modal-content');
+            
+            content.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Фото объекта -->
+                    <div class="lg:col-span-6 relative h-72 lg:h-auto">
+                        <img src="${item.image}" 
+                             onerror="this.src='https://placehold.co/800x800/121824/C59B5F?text=Lumina+Realty'"
+                             alt="${item.title}" 
+                             class="w-full h-full object-cover">
+                        ${item.badge ? `<span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full ${item.badgeColor} text-white text-xs font-semibold">${item.badge}</span>` : ''}
+                    </div>
+
+                    <!-- Описание и форма записи -->
+                    <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs font-semibold text-goldAccent uppercase tracking-wider mb-1">
+                                <span>${item.typeLabel}</span>
+                                <span>•</span>
+                                <span>${item.location}</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-slateDark mb-1">${item.title}</h3>
+                            <p class="text-xs text-gray-400 mb-4">${item.address}</p>
+
+                            <div class="flex items-center justify-between bg-softBg p-4 rounded-2xl mb-5">
+                                <div>
+                                    <span class="text-xs text-gray-400 block">Стоимость объекта</span>
+                                    <span class="font-serif text-2xl font-bold text-slateDark">${formatPrice(item.price)}</span>
+                                </div>
+                                <button onclick="toggleFavorite(${item.id}); openPropertyModal(${item.id})" class="p-2.5 rounded-xl bg-white border border-gray-200 hover:border-terracotta transition-colors cursor-pointer" title="В избранное">
+                                    <i data-lucide="heart" class="w-5 h-5 ${isFav ? 'text-terracotta fill-current' : 'text-gray-500'}"></i>
+                                </button>
+                            </div>
+
+                            <!-- Параметры -->
+                            <div class="grid grid-cols-3 gap-3 mb-5 text-center">
+                                <div class="p-2.5 rounded-xl border border-gray-100">
+                                    <span class="text-[11px] text-gray-400 block">Площадь</span>
+                                    <span class="text-sm font-bold text-slateDark">${item.area} м²</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl border border-gray-100">
+                                    <span class="text-[11px] text-gray-400 block">Комнат</span>
+                                    <span class="text-sm font-bold text-slateDark">${item.rooms}</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl border border-gray-100">
+                                    <span class="text-[11px] text-gray-400 block">Этаж / Участок</span>
+                                    <span class="text-sm font-bold text-slateDark">${item.floor}</span>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-600 text-sm leading-relaxed mb-5">
+                                ${item.description}
+                            </p>
+
+                            <!-- Особенности -->
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                ${item.features.map(f => `<span class="px-3 py-1 rounded-lg bg-softBg text-xs font-medium text-gray-700">✓ ${f}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Мини-форма записи на просмотр -->
+                        <form onsubmit="handleViewingSubmit(event, '${item.title}')" class="pt-4 border-t border-gray-100">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slateDark mb-3">Записаться на приватный просмотр</div>
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <input type="tel" required placeholder="+7 (___) ___-__-__" class="flex-1 bg-softBg border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-goldAccent">
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-goldAccent hover:bg-goldHover text-white font-semibold text-sm transition-colors shrink-0 cursor-pointer">
+                                    Записаться
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('property-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        // ==================== ИПОТЕЧНЫЙ КАЛЬКУЛЯТОР ====================
+        function syncCalcFromRange(field) {
+            const priceRange = document.getElementById('calc-price-range');
+            const downRange = document.getElementById('calc-down-range');
+            
+            if (field === 'price') {
+                const price = Number(priceRange.value);
+                document.getElementById('calc-price-input').value = price;
+                // Корректируем максимальный и минимальный первоначальный взнос
+                downRange.max = Math.round(price * 0.9);
+                downRange.min = Math.round(price * 0.15);
+                if (Number(downRange.value) > downRange.max) downRange.value = downRange.max;
+                if (Number(downRange.value) < downRange.min) downRange.value = downRange.min;
+                document.getElementById('calc-down-input').value = downRange.value;
+            } else if (field === 'down') {
+                document.getElementById('calc-down-input').value = downRange.value;
+            }
+            calculateMortgage();
+        }
+
+        function syncCalcFromInput(field) {
+            const priceInput = document.getElementById('calc-price-input');
+            const downInput = document.getElementById('calc-down-input');
+            const priceRange = document.getElementById('calc-price-range');
+            const downRange = document.getElementById('calc-down-range');
+
+            if (field === 'price') {
+                let val = Math.max(5000000, Math.min(300000000, Number(priceInput.value) || 5000000));
+                priceRange.value = val;
+            } else if (field === 'down') {
+                const maxDown = Number(priceRange.value) * 0.9;
+                let val = Math.max(500000, Math.min(maxDown, Number(downInput.value) || 500000));
+                downRange.value = val;
+            }
+            calculateMortgage();
+        }
+
+        function calculateMortgage() {
+            const price = Number(document.getElementById('calc-price-range').value);
+            const down = Number(document.getElementById('calc-down-range').value);
+            const years = Number(document.getElementById('calc-years-range').value);
+            const rate = Number(document.getElementById('calc-rate-range').value);
+
+            document.getElementById('calc-years-val').textContent = years;
+            document.getElementById('calc-rate-val').textContent = rate.toFixed(1);
+
+            const downPercent = Math.round((down / price) * 100);
+            document.getElementById('calc-down-percent').textContent = downPercent + '%';
+
+            const loanAmount = Math.max(0, price - down);
+            const monthlyRate = rate / 12 / 100;
+            const months = years * 12;
+
+            let monthlyPayment = 0;
+            if (loanAmount > 0 && monthlyRate > 0) {
+                const factor = Math.pow(1 + monthlyRate, months);
+                monthlyPayment = Math.round((loanAmount * monthlyRate * factor) / (factor - 1));
+            }
+
+            const totalPayment = monthlyPayment * months;
+            const totalInterest = Math.max(0, totalPayment - loanAmount);
+
+            // Обновление DOM
+            document.getElementById('res-monthly').textContent = formatPrice(monthlyPayment);
+            document.getElementById('res-loan').textContent = formatPrice(loanAmount);
+            document.getElementById('res-interest').textContent = formatPrice(totalInterest);
+            document.getElementById('res-total').textContent = formatPrice(totalPayment);
+
+            // Обновление визуального прогресс-бара
+            if (totalPayment > 0) {
+                const principalRatio = Math.round((loanAmount / totalPayment) * 100);
+                const interestRatio = 100 - principalRatio;
+                document.getElementById('bar-principal').style.width = principalRatio + '%';
+                document.getElementById('bar-interest').style.width = interestRatio + '%';
+            }
+        }
+
+        // ==================== УПРАВЛЕНИЕ МОДАЛЬНЫМИ ОКНАМИ И ФОРМАМИ ====================
+        function openCallbackModal(subject = 'Консультация') {
+            document.getElementById('modal-subject').value = subject;
+            document.getElementById('callback-modal-title').textContent = subject;
+            const modal = document.getElementById('callback-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Закрытие модалок по клику вне области контента
+        window.addEventListener('click', (e) => {
+            ['property-modal', 'favorites-modal', 'callback-modal'].forEach(id => {
+                const modal = document.getElementById(id);
+                if (e.target === modal) closeModal(id);
+            });
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Валидация и отправка основной формы контактов
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('contact-name');
+            const phoneInput = document.getElementById('contact-phone');
+            const errName = document.getElementById('err-name');
+            const errPhone = document.getElementById('err-phone');
+
+            let isValid = true;
+
+            if (nameInput.value.trim().length < 2) {
+                errName.classList.remove('hidden');
+                nameInput.classList.add('border-terracotta');
+                isValid = false;
+            } else {
+                errName.classList.add('hidden');
+                nameInput.classList.remove('border-terracotta');
+            }
+
+            const digits = phoneInput.value.replace(/\D/g, '');
+            if (digits.length < 10) {
+                errPhone.classList.remove('hidden');
+                phoneInput.classList.add('border-terracotta');
+                isValid = false;
+            } else {
+                errPhone.classList.add('hidden');
+                phoneInput.classList.remove('border-terracotta');
+            }
+
+            if (!isValid) return;
+
+            showToast('Заявка успешно отправлена!', `${nameInput.value.trim()}, ваш персональный брокер свяжется с вами в течение 15 минут.`);
+            e.target.reset();
+        }
+
+        function handleModalCallbackSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('modal-name').value.trim();
+            closeModal('callback-modal');
+            showToast('Заявка принята!', `${name}, мы уже передали ваш запрос профильному специалисту.`);
+            e.target.reset();
+        }
+
+        function handleViewingSubmit(e, propertyTitle) {
+            e.preventDefault();
+            closeModal('property-modal');
+            showToast('Запись на просмотр оформлена', `Брокер свяжется с вами для согласования времени показа: «${propertyTitle}».`);
+        }
+
+        // Уведомление Toast
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
